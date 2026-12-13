@@ -2,14 +2,24 @@
   "name": "ajans",
   "version": "0.1.0",
   "description": "Tek cümlelik proje fikrini 35 ajanlık bir ajansa dağıtıp Obsidian vault'una bağlantılı araştırma notları olarak yazan orkestratör. Boş sayfa felcini bitirir.",
-  "author": { "name": "osenturk26", "url": "https://github.com/osenturk26" },
+  "author": {
+    "name": "osenturk26",
+    "url": "https://github.com/osenturk26"
+  },
   "repository": "https://github.com/osenturk26/ajans-os",
   "license": "MIT",
   "keywords": [
-    "claude-code", "agents", "obsidian", "research",
-    "market-research", "competitive-analysis", "product-discovery", "orchestration"
+    "claude-code",
+    "agents",
+    "obsidian",
+    "research",
+    "market-research",
+    "competitive-analysis",
+    "product-discovery",
+    "orchestration"
   ],
-  "skills": ["./skills/ajans"],
-  "agents": ["./agents"],
+  "skills": [
+    "./skills/"
+  ],
   "hooks": "./hooks/hooks.json"
 }
