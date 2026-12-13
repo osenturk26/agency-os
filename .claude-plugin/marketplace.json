@@ -1,0 +1,20 @@
+{
+  "name": "ajans-os",
+  "owner": { "name": "osenturk26", "url": "https://github.com/osenturk26" },
+  "metadata": {
+    "description": "Ajans — proje fikrinden A-Z araştırma iskeletine, 35 ajan, Obsidian çıktılı"
+  },
+  "plugins": [
+    {
+      "name": "ajans",
+      "source": "./",
+      "description": "35 ajanlık araştırma ajansı; çıktı Obsidian vault'una bağlantılı notlar olarak yazılır",
+      "version": "0.1.0",
+      "author": { "name": "osenturk26" },
+      "repository": "https://github.com/osenturk26/ajans-os",
+      "license": "MIT",
+      "category": "productivity",
+      "keywords": ["agents", "obsidian", "research", "orchestration"]
+    }
+  ]
+}
