@@ -1,9 +1,9 @@
 {
-  "description": "Ajan başlangıç/bitiş zamanlarını olay akışına yazar. Zamanlamanın birincil kaynağı budur; orkestratör yalnızca dalga planını (anlamı) yazar.",
+  "description": "Ajan baslangic/bitis zamanlarini olay akisina yazar. Zamanlamanin birincil kaynagi budur; orkestrator yalnizca dalga planini (anlami) yazar. Matcher iki adi birden tutar: alt ajan araci Claude Code CLI'da Task, masaustu uygulamasinda Agent olarak adlandiriliyor.",
   "hooks": {
     "PreToolUse": [
       {
-        "matcher": "Task",
+        "matcher": "Task|Agent",
         "hooks": [
           {
             "type": "command",
@@ -16,7 +16,7 @@
     ],
     "PostToolUse": [
       {
-        "matcher": "Task",
+        "matcher": "Task|Agent",
         "hooks": [
           {
             "type": "command",
@@ -29,7 +29,7 @@
     ],
     "PostToolUseFailure": [
       {
-        "matcher": "Task",
+        "matcher": "Task|Agent",
         "hooks": [
           {
             "type": "command",

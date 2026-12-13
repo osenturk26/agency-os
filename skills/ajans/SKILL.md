@@ -86,7 +86,7 @@ node "${CLAUDE_PLUGIN_ROOT}/scripts/olay-yaz.js" dalga_plani \
 ```
 
 Zamanlamayı sen yazmazsın — onu hook'lar yazar (`PreToolUse`/`PostToolUse`,
-matcher `Task`). Sen **anlamı** yazarsın: hangi ajan hangi departmanda, ne
+matcher `Task|Agent`). Sen **anlamı** yazarsın: hangi ajan hangi departmanda, ne
 yapıyor.
 
 ### 4. Dalga 1 — paralel, 7 ajan
