@@ -67,7 +67,7 @@ Matrisin ayrıca bir ters bölümü var — *"Bize karşı kullanacakları silah
 | **Büyüme** | 8 | Kanal, SEO, AI görünürlük, içerik, reklam, sosyal medya, lansman, satış |
 | **Denetim** | 2 | Çelişki denetimi, kaynak doğrulama (script) |
 
-Modeller işe göre seçilir: sentez ve yargı isteyen altı ajan `opus`, mekanik
+Modeller işe göre seçilir: sentez ve yargı isteyen beş ajan `opus`, mekanik
 toplama yapan üçü `haiku`, gerisi `sonnet`.
 
 ## Üç tur
@@ -135,13 +135,23 @@ onu **birebir korur**.
 # Obsidian (yoksa)
 brew install --cask obsidian
 
-# eklenti
+# eklenti — repo public ise
 /plugin marketplace add osenturk26/ajans-os
 /plugin install ajans
 
 # ilk koşuda vault yolu sorulur
 /ajans "<fikirin>"
 ```
+
+Repo private'ken GitHub yolu çalışmaz; yerel klasörden kurulur:
+
+```bash
+claude plugin marketplace add /yol/ajans-os
+claude plugin install ajans@ajans-os
+```
+
+Yerel kurulumda klasör taşınırsa eklenti kırılır, ve repodaki değişiklik
+`claude plugin marketplace update ajans-os` koşulana kadar geçerli olmaz.
 
 İsteğe bağlı: sentetik panel için `OPENAI_API_KEY` ya da
 `pip install sentence-transformers`. Yoksa panel atlanır, gerisi çalışır.
