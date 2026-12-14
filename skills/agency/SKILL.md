@@ -34,8 +34,9 @@ cat ~/.agency/config.json 2>/dev/null; echo ---; cat ~/.agency/state.json 2>/dev
 `open-office.sh` reads `office_auto` from config itself and starts nothing when
 it is `"never"`, so you do not have to read config before calling it. That is
 the whole point: the office is on screen inside the first round trip instead of
-after an exchange of questions. The script is idempotent, takes about a second,
-and exits zero when the office is not installed.
+after an exchange of questions. The office ships with the plugin at `office/`,
+so there is nothing to install; the script is idempotent and takes about a
+second.
 
 If the command arguments contain **`/agency-office`**, or the user asks for the
 office in words, that is an explicit yes: pass `--force`, write

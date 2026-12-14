@@ -29,24 +29,9 @@ The script brings up the server and prints the address on stdout
 - **CLI:** run `open-office.sh --open` to use the system browser, or give the
   user the address.
 
-Running it twice is safe — if the server is already up it does not start
-another one.
-
-## If the office is not installed
-
-The script exits zero and prints the install command:
-
-```bash
-git clone https://github.com/osenturk26/agency-office.git
-```
-
-The office is a separate repository on purpose: the agency works fully without
-it, and nobody should have to download a 3D scene to do research. Tell the user
-the command and move on; never block anything on it.
-
-Once cloned, the script finds it on its own — it looks next to the plugin, in
-the home directory and on the Desktop, then writes the path it found into
-`~/.agency/config.json` so it never has to search again.
+The office ships with the plugin at `office/`, so there is nothing to install
+and nothing to find. Running the script twice is safe — if the server is
+already up it does not start another one.
 
 ## What it shows
 
@@ -80,6 +65,6 @@ event arrives the sample stops — the two never run at once.
 The agency asks once whether to open the office on every run and stores the
 answer as `office_auto` in `~/.agency/config.json` (`"always"` or `"never"`).
 To change it, edit that key. This skill opens the office whatever that key says
-— the user asked for it directly.
+— the user asked for it directly, so it passes `--force`.
 
 To stop the server, kill the process id in `~/.agency/office.pid`.

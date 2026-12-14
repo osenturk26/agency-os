@@ -18,6 +18,14 @@ one you never start.
 Fifteen minutes later your vault has forty notes, every claim carrying its
 source, every unverified claim gathered in one place where you can see it.
 
+And while it runs, you can watch it happen.
+
+![The agency office: agents at their desks, four in a meeting, one at the foosball table, one in error](docs/images/office.jpg)
+
+*Round 1 of a real run. Four agents at desks, four at the meeting table, three
+have finished and left, and `ad-spy` hit a wall — the roster on the right says
+so rather than hiding it. Not a simulation: see [the live office](#the-live-office).*
+
 ## What it is not
 
 It is **not** a decision. It is a floor to stand on. Round 1 ends at a decision
@@ -114,7 +122,7 @@ of this you should trust.
 | `hooks/` | Timing | Hooks on the subagent tool record when agents actually started and finished — not what the orchestrator claims it did |
 | `scripts/` | The deterministic work | Frontmatter repair and the source audit are scripts. Those questions have right answers, and a model would only add cost and variance |
 | `templates/` | The vault skeleton | Copied with `cp -Rn`, so re-running never overwrites your files |
-| the office | A separate repo | The agency is complete without it |
+| `office/` | The live office | A 3D view of the run, driven by the same event stream. Static files and one Node server — no build step, no dependencies |
 
 ## The agency floor
 
@@ -171,9 +179,16 @@ mid-round and it replays what it missed. With no stream it plays a sample
 scenario and says so on the bottom line; the moment a real event arrives the
 sample stops.
 
-It lives in [a separate repository](https://github.com/osenturk26/agency-office)
-on purpose. The agency works fully without it, and nobody should have to
-download a 3D scene to do research.
+![Clicking an agent: its department, model, desk size, state and current task](docs/images/office-detail.jpg)
+
+Click a figure, or a row in the roster, and it tells you which department it
+belongs to, which model it runs on, how wide its desk is, and the one line of
+work it is doing right now.
+
+It ships with the plugin at `office/` — static files plus a small Node server,
+no build step and no dependencies. three.js is vendored (MIT, `office/vendor/`);
+everything in the room is generated in code, so there are no model files and
+nothing to download. The agency runs fine without ever opening it.
 
 ## The vault
 
@@ -228,8 +243,7 @@ python3 tools/make-agents.py agents
 round, output path, mission, section list — plus the shared body that all of
 them inherit. Change the shared body once and all 34 change together, which is
 the only reason they have not drifted apart. To add an agent: add a dict, run
-the generator, and add a matching row to `js/roster.js` in the office repo so it
-gets a desk.
+the generator, and add a matching row to `office/js/roster.js` so it gets a desk.
 
 To change which model an agent runs on, change `model` there. The split today
 is five on `opus` — the ones doing synthesis and judgement — twenty-six on

@@ -1,7 +1,7 @@
 {
   "name": "agency",
-  "version": "0.2.0",
-  "description": "Dispatches a one-sentence project idea to a 35-agent research agency and writes the output into an Obsidian vault as interlinked notes. Ends blank-page paralysis.",
+  "version": "0.3.0",
+  "description": "Dispatches a one-sentence project idea to a 35-agent research agency and writes the output into an Obsidian vault as interlinked notes. Ships with a live 3D office view of the run. Ends blank-page paralysis.",
   "author": {
     "name": "osenturk26",
     "url": "https://github.com/osenturk26"
@@ -16,7 +16,9 @@
     "market-research",
     "competitive-analysis",
     "product-discovery",
-    "orchestration"
+    "orchestration",
+    "visualization",
+    "threejs"
   ],
   "skills": [
     "./skills/"

@@ -12,19 +12,22 @@
 # config, which is what gets the office on screen in the first round trip.
 # `--force` overrides it — an explicit /agency-office is the user asking.
 #
-# Safe to run twice. If the office is not installed it exits zero — the agency
-# works without it, so this must never stop a round.
+# Safe to run twice.
 set -uo pipefail
 
 PORT="${AGENCY_OFFICE_PORT:-4717}"
 URL="http://localhost:$PORT"
 HOME_DIR="${AGENCY_HOME:-$HOME/.agency}"
+OFFICE="$(cd "$(dirname "${BASH_SOURCE[0]}")/../office" 2>/dev/null && pwd)"
 OPEN=0
 FORCE=0
 for arg in "$@"; do
   [ "$arg" = "--open" ] && OPEN=1
   [ "$arg" = "--force" ] && FORCE=1
 done
+
+maybe_open() { [ "$OPEN" = 1 ] && { open "$URL" 2>/dev/null || xdg-open "$URL" 2>/dev/null; }; return 0; }
+is_up() { curl -s -o /dev/null --max-time 2 "$URL" 2>/dev/null; }
 
 # ── has the user turned this off? ──
 if [ "$FORCE" = 0 ] && [ -f "$HOME_DIR/config.json" ]; then
@@ -39,9 +42,6 @@ except Exception: print('')
   fi
 fi
 
-maybe_open() { [ "$OPEN" = 1 ] && { open "$URL" 2>/dev/null || xdg-open "$URL" 2>/dev/null; }; return 0; }
-is_up() { curl -s -o /dev/null --max-time 2 "$URL" 2>/dev/null; }
-
 if is_up; then
   echo "$URL"
   echo "status: already running" >&2
@@ -49,40 +49,12 @@ if is_up; then
   exit 0
 fi
 
-# ── where is the office ──
-OFFICE=""
-if [ -f "$HOME_DIR/config.json" ]; then
-  OFFICE=$(python3 -I -c "
-import json
-try: print(json.load(open('$HOME_DIR/config.json')).get('office') or '')
-except Exception: print('')
-" 2>/dev/null)
-fi
-
+# The office ships with the plugin, so there is nothing to find and nothing to
+# install. If this file is missing the install itself is broken.
 if [ -z "$OFFICE" ] || [ ! -f "$OFFICE/server.js" ]; then
-  # look in the usual places: next to the plugin, home directory, Desktop
-  HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-  for cand in "$HERE/../agency-office" "$HOME/agency-office" "$HOME/Desktop"/*/agency-office; do
-    [ -f "$cand/server.js" ] && { OFFICE="$(cd "$cand" && pwd)"; break; }
-  done
-fi
-
-if [ -z "$OFFICE" ] || [ ! -f "$OFFICE/server.js" ]; then
-  echo "status: office not installed — the agency continues without it" >&2
-  echo "to install: git clone https://github.com/osenturk26/agency-office.git" >&2
+  echo "status: office/server.js missing — reinstall the plugin" >&2
   exit 0
 fi
-
-# remember where we found it so we never search again
-python3 -I -c "
-import json
-p='$HOME_DIR/config.json'
-try: c=json.load(open(p))
-except Exception: c={}
-if c.get('office')!='$OFFICE':
-    c['office']='$OFFICE'
-    json.dump(c,open(p,'w'),ensure_ascii=False,indent=2); open(p,'a').write('\n')
-" 2>/dev/null
 
 mkdir -p "$HOME_DIR/events"
 nohup node "$OFFICE/server.js" >"$HOME_DIR/office.log" 2>&1 &

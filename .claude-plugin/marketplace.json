@@ -12,7 +12,7 @@
       "name": "agency",
       "source": "./",
       "description": "A 35-agent research agency; output is written to an Obsidian vault as interlinked notes",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "author": {
         "name": "osenturk26"
       },
