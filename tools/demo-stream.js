@@ -13,10 +13,10 @@
  * to the scene under a full floor instead of the seven agents a Round 1 gives
  * you. For a real run, the orchestrator writes these same events as it goes.
  *
- * `--speed 2` halves every delay. At speed 1 the whole thing runs about two and
- * a quarter minutes, which is the honest pace of a floor filling up and is what
- * you want when you are inspecting a change to the scene. For video, `--speed 2`
- * brings it to roughly a minute — about as long as anything survives in a feed.
+ * `--speed 2` halves every delay. Measured from the event timestamps of a real
+ * play-through: 80 seconds at speed 1, 40 at speed 2. Speed 1 is the honest
+ * pace of a floor filling up and is what you want when inspecting a change to
+ * the scene; speed 2 lands where a social feed still holds attention.
  */
 'use strict';
 
