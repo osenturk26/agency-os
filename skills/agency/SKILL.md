@@ -114,6 +114,19 @@ This truncates the stream file, so the office drops the sample scenario, clears
 whatever a previous run left standing, and goes live on an empty floor. Skip it
 and the office shows a crowd from last time.
 
+**In the same step, write `state.json`** — the hooks read it, and they run
+before you touch it again:
+
+```bash
+printf '{"project":"<slug>","round":1}\n' > ~/.agency/state.json
+```
+
+Every `agent_started` the hooks write takes its project from this file. Leave it
+and they all say `"project": "unknown"`, which is not a cosmetic problem: the
+event log is the only record of what actually ran, and one that cannot say which
+project it belongs to is not a record. Update `round` at the top of Rounds 2
+and 3.
+
 ### 3. Prepare the vault
 
 ```bash
@@ -254,6 +267,21 @@ back to back spends real tokens; do not suggest it unless the user asks.
 
 **Dispatch in parallel.** Send one wave's agents in a single message. Sending
 them in sequence triples the round.
+
+**Close out background agents yourself.** A wave dispatched to the background
+returns from the tool call at launch, not at completion, so the hooks can only
+record the start — they deliberately skip `agent_finished` for it. As each
+completion notification reaches you, write the finish:
+
+```bash
+node "${CLAUDE_PLUGIN_ROOT}/scripts/write-event.js" agent_finished \
+  --project <slug> --agent <bare-agent-id> --round <n>
+```
+
+Use the bare id (`market-analyst`), never the namespaced one the harness uses
+to address a plugin agent (`agency:market-analyst`) — the roster keys on the
+bare id. Skip this and the office leaves the whole wave sitting at their desks
+after the work is done.
 
 **Open the office in the first message of every round.** Rounds 2 and 3 start
 with `open-office.sh` and `session_started` too. The script decides whether to

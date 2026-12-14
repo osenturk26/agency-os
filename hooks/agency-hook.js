@@ -51,8 +51,16 @@ function main() {
   try { payload = JSON.parse(input); } catch (_) { return; }
 
   const toolInput = payload.tool_input || {};
-  const agent = toolInput.subagent_type;
-  if (!agent) return;        // not a subagent call — exit quietly
+  const raw = toolInput.subagent_type;
+  if (!raw) return;          // not a subagent call — exit quietly
+
+  // A plugin's agents are addressed namespaced — "agency:market-analyst" — while
+  // `wave_plan` and the office roster both key on the bare id. Pass the raw value
+  // through and nothing matches: the office sits on an empty floor for a whole
+  // run while 35 rows stay greyed out. Strip the prefix here, once, rather than
+  // teaching every consumer about it.
+  const agent = String(raw).split(':').pop().trim();
+  if (!agent) return;
 
   const state = readJson(path.join(ROOT, 'state.json'), {}) || {};
   const project = state.project || 'unknown';
@@ -67,6 +75,15 @@ function main() {
     writeEvent('agent_started', { project, round, agent });
     return;
   }
+
+  // An agent dispatched to the background returns from the tool call the moment
+  // it is launched, so PostToolUse fires at the start of the work rather than at
+  // its end. Writing `agent_finished` here would sit every agent back down within
+  // a second of standing up. Leave the open entry in place: the orchestrator
+  // writes the finish when the completion notification reaches it, and the
+  // duration is still computed from the start time recorded here.
+  const response = JSON.stringify(payload.tool_response || '');
+  if (stage === 'finished' && /async agent launched/i.test(response)) return;
 
   const startedAt = open[agent];
   const duration = startedAt ? Date.now() - startedAt : null;
