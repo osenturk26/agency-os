@@ -1,188 +1,261 @@
-# Ajans
+# Agency
 
-Tek cümlelik bir proje fikrini 35 ajanlık bir araştırma ajansına dağıtır ve
-sonucu Obsidian'da birbirine bağlı notlar olarak teslim eder.
+A Claude Code plugin that takes a one-sentence project idea, hands it to a
+35-agent research agency, and writes the result into an Obsidian vault as
+interlinked notes.
+
+It exists for one problem: **the blank page.** You have an idea. What's the
+market worth, who's already there, what do their customers complain about,
+which country do you start in, what do you call it, what do you charge, what do
+you build it with, what does it cost to run, where do the first hundred
+customers come from? Each question is a day of work, and the first one is the
+one you never start.
 
 ```
-/ajans "KOBİ'ler için e-fatura yönetim SaaS'ı"
+/agency "a tool that turns bank statements into monthly cash-flow reports for small shops"
 ```
 
-10-15 dakika sonra elinizde pazar büyüklüğü, 5-8 rakip kartı, müşteri
-şikayetlerinden çıkarılmış acı listesi, ülke skoru, isim ve domain adayları,
-fiyat yapısı ve bir **Fırsat Matrisi** olur. Boş sayfa gitmiştir.
+Fifteen minutes later your vault has forty notes, every claim carrying its
+source, every unverified claim gathered in one place where you can see it.
 
-## Neden
+## What it is not
 
-Yeni bir projeye başlarken asıl engel bilgisizlik değil, **sıralama**. Hangi
-soruyu önce soracağını bilmemek. "KOBİ'ler için e-fatura SaaS'ı yapayım"
-cümlesiyle ilk satır arasında kırk tane cevaplanmamış soru var ve hiçbiri tek
-başına zor değil — hepsi birden zor.
+It is **not** a decision. It is a floor to stand on. Round 1 ends at a decision
+gate and asks you a question; the answer is yours.
 
-Ajans o kırk soruyu paralel çalışan ajanlara dağıtır. Her ajanın tek bir işi,
-tek bir çıktı dosyası ve açık bir güven etiketi vardır.
+It also does not pretend. An agent that could not reach a source says so in its
+own note, that note's confidence drops, and the claim is listed under
+"Unverified" in the brief. A blank line tells the truth about what you know.
+A plausible table nobody can check does not.
 
-## En önemli kural: uydurmaz
+## What you need
 
-Her not bir **güven etiketi** taşır:
+- **Claude Code** — this is a plugin for it
+- **Node 18+** — the scripts and the office server; no npm install, no dependencies
+- **Obsidian** — optional. The output is plain Markdown with `[[wiki links]]`, so it reads fine in any editor; Obsidian is what makes the graph worth looking at.
 
-| Etiket | Ne demek |
-|---|---|
-| `yuksek` | Birincil sayfa çekildi, iddia orada yazıyor |
-| `orta` | Arama snippet'i, ikincil kaynak ya da dolaylı çıkarım |
-| `dusuk` | Model bilgisi; doğrulanmadı ya da kaynağa erişilemedi |
+`python3` is used if it is there, to read and write `~/.agency/config.json`.
+Without it everything still runs — the office just re-finds itself each time
+instead of remembering where it lives.
 
-Bir ajan kaynağa erişemediyse **boş bırakır ve bunu yazar**. Erişilemeyen bir
-fiyat sayfası, uydurulmuş bir fiyattan iyidir — ikincisi sizi yanlış karara
-götürür ve yanlış olduğunu göremezsiniz.
+## Install
 
-Denetim bir ajan değil, **script**: `kaynak-denetle.js` her notun güven
-etiketini kaynak durumuyla karşılaştırır. `guven: yuksek` yazıp hiç kaynak
-göstermeyen not ağır bulgu olarak raporlanır. Bu iş deterministik olduğu için
-model yargısına bırakılmadı.
+```bash
+claude plugin marketplace add osenturk26/agency-os
+```
 
-## Fırsat Matrisi
+```bash
+claude plugin install agency@agency-os
+```
 
-Ajansın en çok işe yarayan çıktısı. Rakiplerin eksiklerini müşteri
-şikayetleriyle kesiştirir:
+Then, in any Claude Code session:
 
-`Rakip | Eksiği | Şikayet var mı? | Kanıt gücü | Bizim karşılığımız | Tür | Skor`
+```
+/agency "your idea, in one sentence"
+```
 
-**Tür** sütunu dört değerden biri: `MVP` · `Konumlandırma` · `Yol haritası` ·
-**`Tuzak`**.
+On the first run it asks where your vault should go, opens the skeleton there,
+and asks once whether to open the live office (below). Nothing else is asked
+that it can work out for itself.
 
-`Tuzak` en önemlisi: rakip onu **bilerek** yapmamıştır. Kopyalamak hata olur.
-Matrisin ayrıca bir ters bölümü var — *"Bize karşı kullanacakları silahlar"* —
-çünkü tek taraflı rakip analizi kendini kandırmaktır.
+## The three rounds
 
-## Kadro
+| Round | Command | Agents | What you get |
+|---|---|---|---|
+| 1 · Discovery | `/agency "<idea>"` | 9 | Market size, competitor cards, customer voice, country score, trends, name and domain, pricing, opportunity matrix, synthetic panel |
+| 2 · Blueprint | `/agency deepen` | 16 | Positioning, unit economics, premortem, defensibility, regulation, MVP scope, screens, visual language, stack, infrastructure cost, repos, integrations, security, DevOps, competitor ads |
+| 3 · Launch | `/agency launch` | 8 | Channels, SEO architecture, AI visibility, content calendar, ads plan, social, launch plan, sales |
 
-35 ajan, 6 departman:
+Round 1 is about 10–15 minutes. Each round ends with a deterministic source
+audit and a contradiction report.
 
-| Departman | Ajan | İş |
+## What a note looks like
+
+Every note carries the same frontmatter, and the agency's whole value is in
+those fields: they are what the audit script reads and what makes the vault
+queryable later.
+
+```markdown
+---
+project: profit-per-sku
+agent: competitor-hunter
+department: intel
+round: 1
+date: 2026-12-14
+confidence: medium
+sources: [https://trueprofit.io/pricing, https://www.g2.com/products/trueprofit/reviews]
+tags: [competitor, pricing]
+---
+
+# TrueProfit
+
+## Positioning sentence
+## Pricing
+## Strengths
+## Weaknesses
+## Quotes from customer reviews
+## What this means for us
+## My notes
+```
+
+`confidence` is the honest part. `high` means the agent fetched the primary
+page and the claim is on it; `medium` means a search snippet or a reasonable
+inference; `low` means model knowledge, or the source would not load. One label
+per note, set by its **weakest** critical claim — and every `low` in the project
+is collected into one section of `00-BRIEF.md` so you can see exactly how much
+of this you should trust.
+
+## How the pieces fit
+
+| Piece | What it is | Why it is that |
 |---|---|---|
-| **İstihbarat** | 11 | Pazar, rakip, müşteri sesi, ülke, trend, reklam arşivi, isim, fiyat, fırsat matrisi, sentetik panel |
-| **Strateji** | 5 | Konumlandırma, birim ekonomi, premortem, savunulabilirlik, regülasyon |
-| **Marka & Ürün** | 3 | MVP kapsamı, ekranlar, görsel dil |
-| **Teknik** | 6 | Stack, altyapı ve maliyet, repo araştırması, entegrasyonlar, güvenlik, devops |
-| **Büyüme** | 8 | Kanal, SEO, AI görünürlük, içerik, reklam, sosyal medya, lansman, satış |
-| **Denetim** | 2 | Çelişki denetimi, kaynak doğrulama (script) |
+| `skills/agency` | The orchestrator | It dispatches and audits. It does no research itself, so it never has an opinion to defend |
+| `agents/*.md` | 34 agent definitions | Plain files. Claude Code discovers them; nothing registers them |
+| `hooks/` | Timing | Hooks on the subagent tool record when agents actually started and finished — not what the orchestrator claims it did |
+| `scripts/` | The deterministic work | Frontmatter repair and the source audit are scripts. Those questions have right answers, and a model would only add cost and variance |
+| `templates/` | The vault skeleton | Copied with `cp -Rn`, so re-running never overwrites your files |
+| the office | A separate repo | The agency is complete without it |
 
-Modeller işe göre seçilir: sentez ve yargı isteyen beş ajan `opus`, mekanik
-toplama yapan üçü `haiku`, gerisi `sonnet`.
+## The agency floor
 
-## Üç tur
+Six departments, 34 agents and one script.
 
-```
-/ajans "<fikir>"       →  Tur 1 · Keşif      ·  9 ajan  ·  10-15 dk
-/ajans derinlestir     →  Tur 2 · Blueprint  ·  15 ajan
-/ajans lansman         →  Tur 3 · Lansman    ·  8 ajan
-```
+- **Intelligence (11)** — market, competitors, customers, countries, trends, naming, pricing, the opportunity matrix, the synthetic panel, and two ad-archive researchers
+- **Strategy (5)** — positioning, unit economics, premortem, defensibility, regulation
+- **Product & Brand (3)** — MVP scope, screens, visual language
+- **Engineering (6)** — stack, infrastructure and cost, repos, integrations, security, DevOps
+- **Growth (8)** — channels, SEO, AI visibility, content, ads, social, launch, sales
+- **Audit (2)** — the contradiction auditor, and `audit-sources.js`
 
-Her turun sonunda bir **karar kapısı** var. Tur 1'inki tek soru:
-*gitmeye değer mi?* Cevap "hayır"sa iki tur ve bir sürü token harcanmamış
-olur — ajansın sessiz faydası budur.
+Five agents run on `opus`, the ones doing synthesis and judgement: the
+opportunity matrix, positioning, the premortem, the technical architecture, and
+the contradiction audit. Twenty-six run on `sonnet`, three on `haiku` — the
+mechanical collectors. The source audit is a **script**, not an agent: "is there
+a source, and does the confidence label match it?" needs no model judgement,
+and model judgement there would only add cost and noise.
 
-`--full` üçünü arka arkaya koşar ve kapıyı otomatik geçer; bunu da
-`00-BRIEF.md`'ye yazar, görünmez kalmaz.
+## Two things worth knowing about
 
-## Sentetik müşteri paneli
+**The Opportunity Matrix.** It does no fresh research. It intersects the
+competitor cards with the customer complaints and turns each gap into something
+you could build, scored and typed: `MVP`, `Positioning`, `Roadmap`, or `Trap`.
+`Trap` is the valuable one — the competitor left that out **on purpose**, and
+copying it is a mistake. The note also carries a reverse section, *what they
+will use against us*, because a one-sided matrix is a sales pitch.
 
-Ürün fikrini 50-100 sentetik personaya sorar: kaçı alır, kaçı almaz, neden.
-Yöntem **SSR** (Semantic Similarity Rating) — serbest metin cevapları anlamsal
-benzerlikle Likert ölçeğine çeviriyor. Doğrudan "1-5 puan ver" demekten çok
-daha güvenilir (KS 0.88 — 0.26).
+**The synthetic panel.** 50–100 generated personas are asked whether they would
+buy, and their free-text answers are scored onto a Likert scale by semantic
+similarity (SSR, [arXiv 2510.08338](https://arxiv.org/abs/2510.08338), PyMC Labs
+and Colgate-Palmolive). Across 57 surveys and 9,300 people it reaches 90% of
+human test-retest reliability, far better than asking a model to rate something
+1–5 directly. The note states its own limits at the top: it is wrong about
+products that sell on identity, and 50 synthetic CFOs are not worth five real
+ones. It needs an embeddings provider; without one the panel is skipped, the
+note says so, and the agency carries on.
 
-Kaynak: [arXiv 2510.08338](https://arxiv.org/abs/2510.08338) (PyMC Labs +
-Colgate-Palmolive), 57 anket / 9.300 kişi üzerinde insan test-tekrar
-güvenilirliğinin %90'ı.
-
-Skorlama [AryamanSi17/synthetic-consumer-research](https://github.com/AryamanSi17/synthetic-consumer-research)
-(MIT) reposunun kendi `ssr.py` scriptiyle yapılır.
-
-**Panelin sınırları notun en başında yazar, sonunda değil:** marka ve kimlik
-üzerinden satan ürünlerde yanılır, B2B nişlerde persona havuzu zayıftır ve
-skor **tek başına karar gerekçesi olamaz**.
-
-Embeddings sağlayıcısı yoksa panel atlanır ve sebebi `00-BRIEF.md`'ye yazılır.
-Ajans çalışmaya devam eder.
-
-## Vault
+## The live office
 
 ```
-<vault>/
-├── 00-Projeler/<proje-slug>/
-│   ├── 00-BRIEF.md          ← tek giriş kapısı
-│   ├── 10-Pazar/            ← pazar, rakipler/, müşteri sesi, ülke, trend, reklam
-│   ├── 20-Urun/             ← isim, fiyat, konumlandırma, MVP, ekranlar, görsel dil
-│   ├── 30-Teknik/           ← stack, altyapı, repo, entegrasyon, güvenlik, devops
-│   ├── 40-Pazarlama/        ← kanal, SEO, içerik, reklam, sosyal, lansman, satış
-│   ├── 50-Kararlar/         ← premortem, çelişkiler
-│   └── 99-Kaynaklar/        ← kaynak denetimi
-└── 90-Kutuphane/            ← projeler arası bilgi
+/agency-office
 ```
 
-`90-Kutuphane` ajansın ikinci projede birincisinden hızlı olmasını sağlar:
-ülke profilleri, stack maliyetleri, tekrar eden rakipler buraya terfi eder.
-Bir ajan araştırmaya başlamadan önce **önce kütüphaneye bakar**. 90 günden
-eski not kullanılabilir ama `guven` bir kademe düşer.
+A 3D office where each of the 35 agents is a character: desk width follows the
+model, departments differ by shirt colour, agents at work sit facing a monitor,
+agents working together sit at the meeting table, and an agent that has finished
+goes to the foosball table, the console, the coffee counter — or leaves the
+building.
 
-Her notun sonundaki `## Notlarım` bölümü sizindir. Ajanlar yeniden koşarken
-onu **birebir korur**.
+It reads a real event stream, not a simulation. Timing comes from Claude Code
+**hooks** on the subagent tool, so what you watch is what actually ran. Open it
+mid-round and it replays what it missed. With no stream it plays a sample
+scenario and says so on the bottom line; the moment a real event arrives the
+sample stops.
 
-## Kurulum
+It lives in [a separate repository](https://github.com/osenturk26/agency-office)
+on purpose. The agency works fully without it, and nobody should have to
+download a 3D scene to do research.
+
+## The vault
+
+```
+00-Projects/<project>/
+  00-BRIEF.md           the single entrance
+  10-Market/            sizing, competitors/, customer voice, countries, trends, ads, regulation
+  20-Product/           name, pricing, positioning, unit economics, MVP, screens, visual language
+  30-Tech/              stack, infrastructure, repos, integrations, security, DevOps
+  40-Marketing/         channels, SEO, AI visibility, content, ads, social, launch, sales
+  50-Decisions/         premortem, contradictions
+  99-Sources/           SOURCE-AUDIT.md
+90-Library/             what outlives one project: countries, stacks, competitors, regulation
+```
+
+Agents check `90-Library/` before researching anything. A note newer than 90
+days is cited rather than re-researched; an older one still counts, but
+confidence drops a level. The second project is cheaper than the first.
+
+Every note ends with a `## My notes` section. It belongs to you, and re-runs
+preserve it verbatim.
+
+## Language
+
+The agent instructions are English. **The notes are written in whatever language
+you write in** — a brief you can hand to a colleague is worth more than one in a
+language your market does not speak. Verbatim customer quotes stay in their
+original language whatever the rest of the note uses: a translated complaint
+loses the texture that made it worth quoting. Field names and confidence values
+stay English so the audit scripts keep working.
+
+## Optional skills
+
+Nine agents take their method from the reference files of other skills, if they
+happen to be installed: `ads-competitor`, `ads-math`, `ads-plan`, `seo-cluster`,
+`seo-plan`, `seo-content-brief`, `geo-optimizer`, `apple-design`,
+`product-management:write-spec`, and `synthetic-consumer-research`. They read
+those files; they do not invoke the skills. If one is missing the agent works
+from its own knowledge, marks the note `confidence: low`, and says which source
+was absent. **An incomplete install never stops the agency.**
+
+## Make it yours
+
+The 34 agent files are **generated**. Editing `agents/*.md` by hand works until
+someone regenerates, and then it is gone. The roster lives in one place:
 
 ```bash
-# Obsidian (yoksa)
-brew install --cask obsidian
-
-# eklenti — repo public ise
-/plugin marketplace add osenturk26/ajans-os
-/plugin install ajans
-
-# ilk koşuda vault yolu sorulur
-/ajans "<fikirin>"
+python3 tools/make-agents.py agents
 ```
 
-`/ajans` yazmak şart değil: skill'in tanımı doğal dilde de tetikleniyor —
-"bu fikri araştır", "proje iskeleti çıkar" ya da doğrudan yeni projeyi
-anlatmak yeter.
+`tools/make-agents.py` holds every agent as a dict — id, model, department,
+round, output path, mission, section list — plus the shared body that all of
+them inherit. Change the shared body once and all 34 change together, which is
+the only reason they have not drifted apart. To add an agent: add a dict, run
+the generator, and add a matching row to `js/roster.js` in the office repo so it
+gets a desk.
 
-Repo private ise bu yol yalnızca **repoya erişimi olanlar** için çalışır
-(git kimliği üzerinden); yabancı biri için public olması gerekir.
+To change which model an agent runs on, change `model` there. The split today
+is five on `opus` — the ones doing synthesis and judgement — twenty-six on
+`sonnet`, three on `haiku` for the mechanical collectors.
 
-Geliştirirken yerel klasörden kurmak daha pratik:
+## When something does not work
 
-```bash
-claude plugin marketplace add /yol/ajans-os
-claude plugin install ajans@ajans-os
-```
+**The office does not open.** Run `scripts/open-office.sh` by hand; it prints
+the reason on stderr. The usual ones: the office repo is not cloned (it prints
+the `git clone` line), or `office_auto` is `"never"` in `~/.agency/config.json`.
 
-İki yol da aynı envanteri veriyor (1 skill, 34 ajan, 3 hook). Yerelde
-klasör taşınırsa eklenti kırılır; her iki yolda da değişiklik
-`claude plugin marketplace update ajans-os` koşulana kadar geçerli olmaz.
+**The office shows agents you did not run.** The stream file was not reset. The
+orchestrator writes `session_started` at the top of each round, which truncates
+it; if you are driving `write-event.js` by hand, write that event first.
 
-İsteğe bağlı: sentetik panel için `OPENAI_API_KEY` ya da
-`pip install sentence-transformers`. Yoksa panel atlanır, gerisi çalışır.
+**The synthetic panel was skipped.** It needs an embeddings provider, and
+`panel.embeddings` in config is `null` until you set one. The note still gets
+written, says the panel did not run, and is marked `confidence: low`.
 
-Dokuz ajan, kuruluysa mevcut skill'lerin (`ads-competitor`, `ads-math`,
-`apple-design`, `geo-optimizer`, `seo-cluster`, `seo-plan`,
-`seo-content-brief`, `ads-plan`, `product-management:write-spec`) referans
-dosyalarından yöntem alır. **Skill'leri çağırmaz, referanslarını okur** —
-çünkü o skill'ler var olan bir ürünü denetlemek için yazıldı; burada henüz
-ürün yok. Kurulu değillerse ajan kendi bilgisiyle çalışır ve notu `dusuk`
-işaretler.
+**Notes came out in the wrong language.** Agents write in the language you
+write in. Give the idea in the language you want the notes in.
 
-## Canlı ofis
+**A note is full of `confidence: low`.** That is the system working. Check the
+"Unverified" section of `00-BRIEF.md` for which source would not load, and
+either re-run that agent with `/agency refresh <agent>` or go look yourself.
 
-Ajansın çalışmasını izlemek için ayrı bir repo var:
-[`ajans-ofis`](https://github.com/osenturk26/ajans-ofis) — three.js ile
-yapılmış 3B bir ofis. Her ajan bir karakter, masası modelinin büyüklüğüne
-göre, işi biten molaya gidiyor ya da çıkıyor.
+## Licence
 
-Olay akışını `~/.ajans/son.jsonl` üzerinden okur. Zamanlamanın kaynağı
-hook'lardır: `PreToolUse`/`PostToolUse` matcher `Task`. Orkestratörün beyanı
-değil, harness'ın gerçekten ne zaman ajan başlattığı.
-
-## Lisans
-
-MIT.
+MIT. The vendored copy of three.js in the office repository is also MIT.

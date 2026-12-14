@@ -1,12 +1,12 @@
 {
-  "name": "ajans",
-  "version": "0.1.0",
-  "description": "Tek cümlelik proje fikrini 35 ajanlık bir ajansa dağıtıp Obsidian vault'una bağlantılı araştırma notları olarak yazan orkestratör. Boş sayfa felcini bitirir.",
+  "name": "agency",
+  "version": "0.2.0",
+  "description": "Dispatches a one-sentence project idea to a 35-agent research agency and writes the output into an Obsidian vault as interlinked notes. Ends blank-page paralysis.",
   "author": {
     "name": "osenturk26",
     "url": "https://github.com/osenturk26"
   },
-  "repository": "https://github.com/osenturk26/ajans-os",
+  "repository": "https://github.com/osenturk26/agency-os",
   "license": "MIT",
   "keywords": [
     "claude-code",

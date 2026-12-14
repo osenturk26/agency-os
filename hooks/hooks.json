@@ -1,5 +1,5 @@
 {
-  "description": "Ajan baslangic/bitis zamanlarini olay akisina yazar. Zamanlamanin birincil kaynagi budur; orkestrator yalnizca dalga planini (anlami) yazar. Matcher iki adi birden tutar: alt ajan araci Claude Code CLI'da Task, masaustu uygulamasinda Agent olarak adlandiriliyor.",
+  "description": "Writes agent start/finish times into the event stream. This is the primary source of timing; the orchestrator only writes the wave plan (the meaning). The matcher covers both names: the subagent tool is called Task in the Claude Code CLI and Agent in the desktop app.",
   "hooks": {
     "PreToolUse": [
       {
@@ -7,7 +7,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/ajans-hook.js\" basladi",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/agency-hook.js\" started",
             "timeout": 5,
             "async": true
           }
@@ -20,7 +20,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/ajans-hook.js\" bitti",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/agency-hook.js\" finished",
             "timeout": 5,
             "async": true
           }
@@ -33,7 +33,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/ajans-hook.js\" hata",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/agency-hook.js\" error",
             "timeout": 5,
             "async": true
           }
