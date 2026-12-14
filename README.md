@@ -143,14 +143,22 @@ brew install --cask obsidian
 /ajans "<fikirin>"
 ```
 
-Repo private'ken GitHub yolu çalışmaz; yerel klasörden kurulur:
+`/ajans` yazmak şart değil: skill'in tanımı doğal dilde de tetikleniyor —
+"bu fikri araştır", "proje iskeleti çıkar" ya da doğrudan yeni projeyi
+anlatmak yeter.
+
+Repo private ise bu yol yalnızca **repoya erişimi olanlar** için çalışır
+(git kimliği üzerinden); yabancı biri için public olması gerekir.
+
+Geliştirirken yerel klasörden kurmak daha pratik:
 
 ```bash
 claude plugin marketplace add /yol/ajans-os
 claude plugin install ajans@ajans-os
 ```
 
-Yerel kurulumda klasör taşınırsa eklenti kırılır, ve repodaki değişiklik
+İki yol da aynı envanteri veriyor (1 skill, 34 ajan, 3 hook). Yerelde
+klasör taşınırsa eklenti kırılır; her iki yolda da değişiklik
 `claude plugin marketplace update ajans-os` koşulana kadar geçerli olmaz.
 
 İsteğe bağlı: sentetik panel için `OPENAI_API_KEY` ya da
