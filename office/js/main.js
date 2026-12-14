@@ -499,7 +499,10 @@ function updateHud() {
     const row = $('r-' + a.id); if (!row) continue;
     row.querySelector('.d').style.background =
       '#' + (STATE_COLOUR[a.state] || 0x3a4052).toString(16).padStart(6, '0');
-    row.querySelector('.st').textContent = a.state === STATE.ABSENT ? '—' : a.state;
+    // An em dash for an agent who has not been dispatched yet reads as missing
+    // data rather than as a state, and the first question anyone asks of a
+    // Round 1 floor is where the other 28 are. STATE.ABSENT already says it.
+    row.querySelector('.st').textContent = a.state;
     row.classList.toggle('faded', a.state === STATE.ABSENT || a.state === STATE.LEFT);
   }
   $('c-working').textContent = working; $('c-meeting').textContent = meeting;
