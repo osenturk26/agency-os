@@ -45,6 +45,7 @@ komutta proje adı verdiyse **o kazanır**.
 | `/ajans durum` | Aktif proje, tur, yazılmış notlar |
 | `/ajans yenile <ajan>` | Tek ajanı yeniden koştur |
 | `/ajans grafik` | `graphify` koştur |
+| `/ajans ofis` | Canlı ofisi aç |
 
 ---
 
@@ -75,7 +76,30 @@ itiraz gelmezse onunla devam et.
 bash "${CLAUDE_PLUGIN_ROOT}/scripts/kur-vault.sh" <vault> <proje-slug>
 ```
 
-### 3. `dalga_plani` olayını yaz — dağıtımdan **önce**
+### 3. Canlı ofisi aç
+
+Ajansı **izlemek** bu işin yarısı; kullanıcı 35 ajanın çalıştığını görmek
+için burada. Dağıtımdan önce aç:
+
+```bash
+bash "${CLAUDE_PLUGIN_ROOT}/scripts/ofis-ac.sh"
+```
+
+Script sunucuyu kaldırır ve adresi stdout'a basar (`http://localhost:4717`).
+**Açmak sana kalıyor:**
+
+- Masaüstü uygulamasında: adresi **önizleme panelinde** aç.
+- CLI'da: `ofis-ac.sh --ac` ile sistem tarayıcısında açtır, olmazsa adresi
+  kullanıcıya söyle.
+
+Ofis kurulu değilse script sıfırla çıkar ve kurulum komutunu yazar —
+**turu durdurma**, ofissiz devam et. Sunucu zaten ayaktaysa yenisini
+başlatmaz, her turun başında koşabilirsin.
+
+Ofis geç açılsa da bir şey kaçmaz: sunucu o ana kadarki olayları bağlanan
+istemciye tekrar oynatıyor.
+
+### 4. `dalga_plani` olayını yaz — dağıtımdan **önce**
 
 Bu adım atlanırsa ofis paneli ajanların departmanını ve görevini bilemez.
 
@@ -89,7 +113,7 @@ Zamanlamayı sen yazmazsın — onu hook'lar yazar (`PreToolUse`/`PostToolUse`,
 matcher `Task|Agent`). Sen **anlamı** yazarsın: hangi ajan hangi departmanda, ne
 yapıyor.
 
-### 4. Dalga 1 — paralel, 7 ajan
+### 5. Dalga 1 — paralel, 7 ajan
 
 **Hepsini tek mesajda, paralel** dağıt (Agent tool, `subagent_type` = ajan adı):
 
@@ -99,14 +123,14 @@ yapıyor.
 Her ajana brief'i, proje slug'ını, vault yolunu ve proje dizinini ver. Ajanın
 ne yazacağı kendi dosyasında yazılı — görevini tekrar anlatma, **bağlamı** ver.
 
-### 5. Dalga 2 — sentez, 2 ajan
+### 6. Dalga 2 — sentez, 2 ajan
 
 Dalga 1 bittikten sonra: `firsat-avcisi` + `musteri-paneli`.
 
 `firsat-avcisi` Dalga 1'in çıktısını okur; önce koşturursan okuyacak bir şey
 bulamaz.
 
-### 6. Denetim
+### 7. Denetim
 
 ```bash
 node "${CLAUDE_PLUGIN_ROOT}/scripts/frontmatter-duzelt.js" <proje-dizini>
@@ -117,7 +141,7 @@ Sonra `celiski-denetcisi` ajanını koştur.
 
 Onarılamayan şema hatası varsa `00-BRIEF.md`'ye yaz — gizleme.
 
-### 7. Karar kapısı
+### 8. Karar kapısı
 
 `00-BRIEF.md`'yi yaz ve kullanıcıya **tek soru** sor:
 
@@ -200,6 +224,9 @@ ciddi token harcar; kullanıcı açıkça istemediyse önerme.
 **Paralel dağıt.** Aynı dalganın ajanlarını tek mesajda gönder. Sırayla
 göndermek turu üç katına çıkarır.
 
+**Ofisi her turun başında aç.** Tur 2 ve Tur 3 de `ofis-ac.sh` ile başlar.
+Kullanıcıya "şu adresi aç" demek senin işini ona devretmektir — sen aç.
+
 **İsteğe bağlı skill'ler yoksa dur değil, devam.** Dokuz ajan mevcut
 skill'lerin referans dosyalarından yöntem alır. Skill kurulu değilse ajan
 kendi bilgisiyle çalışır ve notu `guven: dusuk` ile işaretler. Kurulum
@@ -212,6 +239,18 @@ eksikliği ajansı durdurmaz.
 `durum.json`'u oku, vault'u tara, şunu göster: aktif proje, bulunulan tur,
 yazılmış not sayısı ve listesi, kapı kararı, `guven: dusuk` not sayısı,
 eksik kalan ajanlar.
+
+## `/ajans ofis`
+
+```bash
+bash "${CLAUDE_PLUGIN_ROOT}/scripts/ofis-ac.sh"
+```
+
+Ofisi tek başına açar — tur koşmadan da bakılabilir. Akış yoksa ofis maket
+senaryosunu oynatır ve bunu alt satırda yazar; sahte veriyi gerçek diye
+göstermez.
+
+Ofisi kapatmak için `~/.ajans/ofis.pid` içindeki süreç durdurulur.
 
 ## `/ajans yenile <ajan>`
 
